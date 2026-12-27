@@ -1,0 +1,974 @@
+{
+  "common": {
+    "close": "Fermer",
+    "save": "Enregistrer",
+    "movie": "Film",
+    "series": "Séries"
+  },
+  "sidebar": {
+    "back": "Retour (Ctrl+Z)",
+    "search": "Rechercher  (⌘F)",
+    "home": "Accueil",
+    "library": "Bibliothèque et historique",
+    "downloads": "Téléchargements",
+    "remove": "Retirer",
+    "help": "Aide et raccourcis (?)",
+    "settings": "Paramètres",
+    "quit": "Quitter l'app"
+  },
+  "library": {
+    "title": "Ma bibliothèque",
+    "subtitle": "Historique, progression et titres enregistrés",
+    "continueWatching": "Continuer à regarder",
+    "watchlist": "Liste à voir ({{count}})",
+    "watchHistory": "Historique",
+    "removeFromHistory": "Retirer de l'historique",
+    "emptyTitle": "Rien ici pour l'instant",
+    "emptyText": "Lance un film ou une série et ton historique apparaîtra ici.",
+    "sort": {
+      "manual": "Ordre personnalisé",
+      "title": "A-Z",
+      "rating": "Mieux notés",
+      "year": "Plus récents"
+    }
+  },
+  "blocked": {
+    "title": "Pubs et traqueurs bloqués",
+    "sessionSummary_one": "{{count}} requête de pub/traqueur bloquée durant cette session",
+    "sessionSummary_other": "{{count}} requêtes de pub/traqueur bloquées durant cette session",
+    "startPlaying": "Lance une lecture pour voir les pubs et traqueurs bloqués.",
+    "empty": "Aucune pub ni aucun traqueur bloqué pour l'instant, lance une lecture pour commencer.",
+    "alltime_one": "Depuis toujours : <strong>{{formatted}} requête de pub et traqueur</strong> bloquée",
+    "alltime_other": "Depuis toujours : <strong>{{formatted}} requêtes de pub et traqueurs</strong> bloquées"
+  },
+  "settings": {
+    "uiLanguage": {
+      "title": "Langue de l'interface",
+      "description": "Langue des menus et des boutons de l'app. Elle est indépendante de la langue des métadonnées ci-dessous, qui règle les titres et descriptions venant de TMDB.",
+      "system": "Langue du système"
+    },
+    "ageLimit": {
+      "none": "Aucune restriction",
+      "a0": "0 — Tout public (G / FSK 0)",
+      "a7": "7 — Familial (PG / FSK 6)",
+      "a12": "12 — Ados et plus",
+      "a13": "13 — PG-13 et équivalent",
+      "a15": "15 — Ados plus âgés",
+      "a16": "16 — FSK 16 et équivalent",
+      "a17": "17 — R / 17+ et équivalent",
+      "a18": "18 — Adultes uniquement (NC-17 / FSK 18)"
+    },
+    "reset": {
+      "title": "RÉINITIALISER Lumivo ?",
+      "description": "Cela supprimera définitivement tous tes réglages, ton historique, tes titres enregistrés, ta progression et les données en cache. Tes fichiers vidéo téléchargés ne seront <hl>pas</hl> supprimés.",
+      "confirm": "Oui, tout réinitialiser"
+    },
+    "common": {
+      "cannotBeUndone": "Cette action est irréversible.",
+      "cancel": "Annuler",
+      "confirm": "Confirmer",
+      "doneStatus": "✓ Terminé",
+      "somethingWrong": "Une erreur est survenue",
+      "working": "En cours…",
+      "savedCheck": "✓ Enregistré",
+      "save": "Enregistrer"
+    },
+    "version": {
+      "couldNotReach": "Impossible de joindre {{name}}.",
+      "theUpdateServer": "le serveur de mises à jour",
+      "title": "Version de l'app",
+      "current": "Version actuelle",
+      "checking": "Vérification…",
+      "check": "Rechercher des mises à jour",
+      "checkVia": "Rechercher des mises à jour via {{source}}",
+      "available": "🎉 v{{version}} disponible. Installer la mise à jour",
+      "fallback": "({{from}} indisponible, {{used}} utilisé à la place)",
+      "upToDate": "✓ Tu es à jour",
+      "disableAutoCheck": "Désactiver la vérification automatique",
+      "enableAutoCheck": "Activer la vérification automatique",
+      "autoCheckTitle": "Rechercher des mises à jour au démarrage",
+      "autoCheckDesc": "Affiche une bannière si une nouvelle version est disponible. Activé par défaut."
+    },
+    "homeLayout": {
+      "title": "Disposition de l'accueil",
+      "description": "Choisis les rangées affichées sur l'accueil et glisse-les pour les réordonner. Le grand bandeau reste toujours en haut.",
+      "rowStyle": "Style d'affichage des rangées",
+      "carousel": "Carrousel",
+      "carouselDesc": "Défilement avec une affiche mise en avant",
+      "grid": "⊞ Grille",
+      "gridDesc": "Grille compacte de tous les titres",
+      "hideRow": "Masquer la rangée",
+      "showRow": "Afficher la rangée",
+      "save": "Enregistrer la disposition"
+    },
+    "backup": {
+      "onStart": "Au démarrage de l'app",
+      "daily": "Chaque jour",
+      "weekly": "Chaque semaine",
+      "monthly": "Chaque mois",
+      "scheduled": "Sauvegardes planifiées",
+      "scheduledDesc": "Enregistre automatiquement un fichier de sauvegarde à intervalle régulier",
+      "folder": "Dossier de sauvegarde",
+      "browse": "Parcourir…",
+      "frequency": "Fréquence",
+      "keepLast": "Conserver les N dernières sauvegardes",
+      "invalidFile": "Fichier de sauvegarde invalide : champ de données manquant.",
+      "restored": "✓ Sauvegarde restaurée : rechargement…",
+      "couldNotRead": "Impossible de lire le fichier de sauvegarde.",
+      "title": "Sauvegarde et restauration",
+      "description": "Exporte ta liste à voir, ton historique, ta progression et tous tes réglages dans un fichier JSON. Importe-le plus tard pour tout restaurer, utile avant une réinstallation ou un changement d'appareil.",
+      "export": "⬆ Exporter une sauvegarde",
+      "import": "⬇ Importer une sauvegarde"
+    },
+    "page": {
+      "title": "PARAMÈTRES",
+      "subtitle": "Configuration de Lumivo"
+    },
+    "nav": {
+      "updates": "Mises à jour et API",
+      "content": "Classification d'âge",
+      "playback": "Lecture",
+      "subtitles": "Sous-titres",
+      "downloads": "Téléchargements",
+      "notifications": "Notifications",
+      "discordRpc": "Discord Rich Presence",
+      "interface": "Interface",
+      "library": "Bibliothèque",
+      "backup": "Sauvegarde",
+      "storage": "Stockage et données"
+    },
+    "topBar": {
+      "searchPlaceholder": "Rechercher dans cette page…",
+      "noResults": "Aucun résultat",
+      "previousMatch": "Résultat précédent (Maj+Entrée)",
+      "nextMatch": "Résultat suivant (Entrée)",
+      "clearSearch": "Effacer la recherche",
+      "close": "Fermer (Échap)",
+      "searchSettings": "Rechercher dans les paramètres…",
+      "jumpToSection": "Aller à la section"
+    },
+    "groups": {
+      "general": {
+        "title": "Général",
+        "subtitle": "Version de l'app, mises à jour, identifiants API et langues"
+      },
+      "content": {
+        "title": "Contenu",
+        "subtitle": "Contrôle parental et filtrage du contenu par classification d'âge"
+      },
+      "playback": {
+        "title": "Lecture",
+        "subtitle": "Source des bandes-annonces et comportement « vu » automatique"
+      },
+      "subtitles": {
+        "title": "Sous-titres",
+        "subtitle": "Source de téléchargement des sous-titres, langue préférée et clé API"
+      },
+      "downloads": {
+        "title": "Téléchargements",
+        "subtitle": "Emplacement où sont enregistrées les vidéos téléchargées"
+      },
+      "notifications": {
+        "title": "Notifications",
+        "subtitle": "Alertes de bureau pour les téléchargements et les sorties d'épisodes"
+      },
+      "discordRpc": {
+        "title": "Discord Rich Presence",
+        "subtitle": "Affiche ce que tu regardes sur ton profil Discord"
+      },
+      "interface": {
+        "title": "Interface",
+        "subtitle": "Accueil, page de démarrage, apparence et options d'affichage"
+      },
+      "library": {
+        "title": "Bibliothèque",
+        "subtitle": "Ordre de la liste à voir et préférences d'historique"
+      },
+      "backup": {
+        "title": "Sauvegarde et restauration",
+        "subtitle": "Exporter tes données ou restaurer une sauvegarde précédente"
+      },
+      "storage": {
+        "title": "Stockage et données",
+        "subtitle": "Vider le cache, la progression, les téléchargements ou réinitialiser toute l'app"
+      }
+    },
+    "general": {
+      "tmdbTitle": "Jeton d'accès TMDB (Read Access Token)",
+      "tmdbDesc": "Sert à récupérer les métadonnées, affiches, notes et distributions des films et séries depuis The Movie Database.",
+      "notSet": "(non défini)",
+      "changeToken": "Changer le jeton API"
+    },
+    "tmdbLanguage": {
+      "title": "Langue des métadonnées",
+      "description": "Langue utilisée pour récupérer les titres, descriptions et autres métadonnées depuis TMDB. Modifier ce réglage vide le cache des métadonnées pour charger immédiatement le contenu mis à jour.",
+      "savedCleared": "✓ Enregistré, cache vidé"
+    },
+    "content": {
+      "ageTitle": "Classification d'âge et contrôle parental",
+      "ageDescription": "Définis une classification d'âge maximale. Les contenus au-dessus de cet âge restent visibles, mais <strong>tu ne pourras pas les lire.</strong> Choisis <em>Aucune restriction</em> pour désactiver entièrement cette fonction.",
+      "ratingCountry": "Pays de classification",
+      "maxAge": "Classification d'âge maximale autorisée"
+    },
+    "playback": {
+      "enterUrl": "Saisis d'abord une URL.",
+      "reachable": "Instance joignable et fonctionnelle.",
+      "serverStatus": "Le serveur a répondu avec le statut {{status}}.",
+      "unreachable": "Instance injoignable. Vérifie l'URL ou essaie-en une autre.",
+      "invidiousTitle": "Instance Invidious",
+      "invidiousDesc": "Les bandes-annonces sont lues via <hl>Invidious</hl>, une interface YouTube respectueuse de la vie privée. Ton instance est essayée en premier ; en cas d'échec, l'app bascule automatiquement sur une liste d'instances connues. Par défaut : <code>{{defaultBase}}</code>. L'instance doit avoir son API activée (<code>/api/v1/stats</code> accessible).",
+      "checking": "Vérification…",
+      "check": "Vérifier",
+      "thresholdTitle": "Seuil de « vu » automatique",
+      "thresholdDesc": "Un film ou un épisode est automatiquement marqué <ok>Vu ✓</ok> quand le temps restant descend à cette valeur ou en dessous. Entre 1 et 300 secondes.",
+      "seconds": "secondes",
+      "autoplayTitle": "Lecture automatique de l'épisode suivant",
+      "autoplayDesc": "Règle le comportement du lecteur à la fin d'un épisode.",
+      "enableAutoplay": "Activer la lecture automatique du suivant",
+      "enableAutoplayDesc": "Lance automatiquement l'épisode suivant à la fin de l'épisode en cours.",
+      "countdown": "Durée du compte à rebours",
+      "countdownDesc": "Nombre de secondes d'affichage du compte à rebours. Mets 0 pour n'afficher que les boutons, sans lecture automatique.",
+      "overlayPosition": "Position de l'aperçu",
+      "overlayDesc": "Choisis de quel côté du lecteur s'affichent la vignette et les détails de l'épisode suivant.",
+      "left": "À gauche",
+      "right": "À droite",
+      "introTitle": "Passage d'intro des animés",
+      "introDesc": "Utilise <hl>AniSkip</hl> pour détecter et passer les génériques d'ouverture et de fin. Actif uniquement pour les animés avec <hl>HiAnime</hl> comme source.",
+      "introOff": "Désactivé",
+      "introOffDesc": "Le passage d'intro est désactivé.",
+      "introAuto": "Passage automatique",
+      "introAutoDesc": "Saute automatiquement l'intro ou le générique de fin quand il arrive.",
+      "introManual": "Passage manuel",
+      "introManualDesc": "Affiche un bouton « Passer l'intro » en bas du lecteur."
+    },
+    "subtitles": {
+      "title": "Téléchargement des sous-titres",
+      "sourceInfo": "<hl>Wyzie Subs</hl> est utilisé par défaut et nécessite une clé API gratuite (sans compte). Tu peux aussi ajouter une <link>clé API SubDL</link> (gratuite) pour utiliser SubDL comme source principale.",
+      "subdlActive": "SubDL ACTIF",
+      "autoDownload": "Télécharger automatiquement les sous-titres avec les vidéos",
+      "downloadDisabled": "Téléchargement des sous-titres désactivé",
+      "defaultLanguage": "Langue par défaut",
+      "wyzieKey": "Clé API Wyzie",
+      "keySet": "DÉFINIE",
+      "keyRequired": "REQUISE",
+      "wyzieKeyDesc": "Requise pour Wyzie Subs. Obtiens une clé gratuite en suivant le tutoriel.",
+      "howToGetKey": "Comment obtenir une clé ↗",
+      "hide": "Masquer",
+      "show": "Afficher",
+      "copyKey": "Copier la clé",
+      "copied": "Copié !",
+      "copy": "Copier",
+      "openDashboard": "Ouvrir ton tableau de bord Wyzie",
+      "dashboard": "Tableau de bord ↗",
+      "subdlKey": "Clé API SubDL",
+      "subdlRegister": "(gratuite, inscription sur subdl.com ↗)",
+      "keyOptional": "OPTIONNEL",
+      "subdlKeyDesc": "Laisse vide pour utiliser <strong>Wyzie Subs</strong> (par défaut, nécessite la clé API Wyzie ci-dessus). Ajoute une clé SubDL pour passer à SubDL comme source principale.",
+      "subdlPlaceholder": "Clé API SubDL, laisse vide pour utiliser Wyzie",
+      "clearKey": "Effacer la clé (revenir à Wyzie)",
+      "clear": "Effacer"
+    },
+    "downloads": {
+      "folderTitle": "Dossier de téléchargement",
+      "folderDesc": "Les vidéos téléchargées seront enregistrées ici. Vérifie que le dossier existe et que Lumivo peut y écrire.",
+      "browse": "Parcourir …",
+      "noFolder": "⚠ Aucun dossier de téléchargement défini : impossible de télécharger tant que tu n'en as pas choisi un."
+    },
+    "notifications": {
+      "title": "Notifications de bureau",
+      "description": "Choisis les évènements qui déclenchent une notification de bureau.",
+      "downloadLabel": "Notifier à la fin d'un téléchargement",
+      "downloadDesc": "Affiche une notification de bureau quand un élément a fini de se télécharger.",
+      "episodeLabel": "Notifier les nouveaux épisodes au démarrage",
+      "episodeDesc": "Au démarrage, vérifie chaque série enregistrée pour trouver les épisodes sortis depuis la dernière vérification et te prévient s'il y en a."
+    },
+    "discord": {
+      "title": "Discord Rich Presence",
+      "description": "Affiche sur ton profil Discord ce que tu regardes (titre et affiche, ou « Inactif » quand rien n'est ouvert). Désactivé par défaut. Nécessite que l'application Discord soit lancée.",
+      "enableLabel": "Activer Discord Rich Presence",
+      "enableDesc": "Se connecte à ton client Discord local et met ton statut à jour automatiquement.",
+      "coverLabel": "Afficher la jaquette",
+      "coverDesc": "Utilise l'affiche du film ou de la série comme grande image. Désactivé, seule l'icône Lumivo est affichée.",
+      "timeLabel": "Afficher le temps écoulé",
+      "timeDesc": "Affiche depuis combien de temps tu es sur la page du titre en cours.",
+      "buttonLabel": "Afficher le bouton GitHub",
+      "buttonDesc": "Ajoute un bouton vers le dépôt GitHub de Lumivo."
+    },
+    "storage": {
+      "installTitle": "Emplacement d'installation",
+      "installDesc": "Ouvre le dossier où Lumivo est installé.",
+      "openFolder": "Ouvrir le dossier",
+      "clearCacheTitle": "Vider le cache",
+      "clearCacheDesc": "Supprime le cache du navigateur, le cache des shaders et les données des service workers de toutes les sessions internes (principale, lecteur vidéo, bandes-annonces). N'affecte ni tes données personnelles ni tes réglages.",
+      "clearCacheBtn": "Vider le cache",
+      "cacheCleared": "✓ Cache vidé avec succès",
+      "progressTitle": "Effacer la progression",
+      "progressDesc": "Réinitialise tout l'historique, la progression « continuer à regarder » et les marquages vu / terminé des films et séries. Efface aussi les données de session du lecteur vidéo interne.",
+      "clearProgress": "Effacer la progression",
+      "watchDataCleared": "✓ Données de visionnage effacées",
+      "progressConfirmTitle": "EFFACER LA PROGRESSION ?",
+      "progressConfirmDesc": "Cela supprimera définitivement tout l'historique, la progression « continuer à regarder » et les marquages vu / terminé de tous les films et séries.",
+      "progressConfirmBtn": "Oui, tout effacer",
+      "deleteTitle": "Supprimer tous les téléchargements",
+      "deleteDesc": "Supprime définitivement toutes les vidéos téléchargées via Lumivo et les retire de la liste. Seuls les fichiers téléchargés par l'app sont supprimés, rien d'autre dans ton dossier n'est touché.",
+      "deleteAll": "Tout supprimer",
+      "deleteConfirmTitle": "SUPPRIMER TOUS LES TÉLÉCHARGEMENTS ?",
+      "deleteConfirmDesc": "Cela supprimera définitivement toutes les vidéos téléchargées via Lumivo et les retirera de la liste.",
+      "deleteConfirmBtn": "Oui, tout supprimer",
+      "allRemoved": "✓ Tous les téléchargements ont été supprimés",
+      "removedFiles_one": "✓ {{count}} fichier supprimé",
+      "removedFiles_other": "✓ {{count}} fichiers supprimés",
+      "couldNotDelete": "({{errors}} n'ont pas pu être supprimés)",
+      "resetApp": "Réinitialiser l'app",
+      "irreversible": "Irréversible",
+      "resetDesc": "Remet Lumivo aux réglages d'usine : efface tous les réglages, le jeton API, la bibliothèque enregistrée, l'historique et la progression, et toutes les données en cache. Tes vidéos téléchargées ne sont pas touchées."
+    },
+    "appearance": {
+      "title": "Apparence",
+      "theme": "Thème",
+      "themes": {
+        "dark": {
+          "label": "Sombre",
+          "description": "Thème sombre par défaut"
+        },
+        "amoled": {
+          "label": "AMOLED",
+          "description": "Très noir :) (pour les écrans OLED)"
+        },
+        "mocha": {
+          "label": "Moka",
+          "description": "Tons bruns chauds"
+        },
+        "slate": {
+          "label": "Ardoise",
+          "description": "Tons gris-bleu froids"
+        },
+        "light": {
+          "label": "Clair",
+          "description": "Très blanc (thème clair simple)"
+        },
+        "custom": {
+          "label": "Personnalisé",
+          "description": "Tes propres couleurs"
+        }
+      },
+      "accents": {
+        "red": "Rouge",
+        "blue": "Bleu",
+        "purple": "Violet",
+        "green": "Vert",
+        "orange": "Orange",
+        "pink": "Rose"
+      },
+      "hideCustom": "▲ Masquer les couleurs personnalisées",
+      "editCustom": "▼ Modifier les couleurs personnalisées",
+      "resetDefaults": "Rétablir les valeurs par défaut",
+      "varBg": "Arrière-plan",
+      "varSurface": "Surface",
+      "varSurface2": "Surface 2",
+      "varSurface3": "Surface 3",
+      "varBorder": "Bordure",
+      "varText": "Texte",
+      "varText2": "Texte 2",
+      "varText3": "Texte 3",
+      "accentColour": "Couleur d'accent",
+      "accentApplied": "{{colour}}, appliquée aux boutons, aux éléments mis en avant et aux indicateurs.",
+      "accentInPlayer": "Appliquer la couleur d'accent au lecteur de streaming",
+      "accentInPlayerDesc": "Transmet la couleur d'accent choisie à la source du lecteur (Videasy, Vidking). VidSrc ne permet pas de choisir la couleur.",
+      "fontSize": "Taille du texte",
+      "fontSmall": "Petite",
+      "fontNormal": "Normale",
+      "fontLarge": "Grande",
+      "compact": "Grille de cartes compacte",
+      "compactDesc": "Affiche plus de titres par rangée en réduisant la taille des cartes.",
+      "reduceAnim": "Réduire les animations",
+      "reduceAnimDesc": "Désactive les transitions et les effets au survol dans toute l'app.",
+      "controller": "Prise en charge de la manette",
+      "controllerDesc": "Navigue dans les menus avec la croix directionnelle ou le stick, A/B pour valider et revenir. Dans le lecteur : A lecture/pause, croix pour avancer et le volume, LB/RB ±15 s, Y plein écran, B quitter."
+    },
+    "library": {
+      "title": "Bibliothèque et confidentialité",
+      "sortManual": "Ordre personnalisé",
+      "sortTitle": "Titre A-Z",
+      "sortRating": "Mieux notés",
+      "sortYear": "Plus récents",
+      "sortOrder": "Ordre de la liste à voir",
+      "sortOrderDesc": "Comment les titres de ta liste à voir sont triés. « Ordre personnalisé » conserve ton classement par glisser-déposer.",
+      "recordHistory": "Enregistrer l'historique",
+      "recordHistoryDesc": "Désactivé, rien de ce que tu regardes ne sera ajouté à l'historique ni à « Continuer à regarder ».",
+      "historyDisabled": "⚠ L'historique est désactivé. Le suivi de progression et « Continuer à regarder » ne fonctionneront pas."
+    },
+    "startPage": {
+      "title": "Page de démarrage",
+      "description": "Choisis la page qui s'ouvre au lancement de Lumivo.",
+      "home": "🏠  Accueil",
+      "history": "🕐  Bibliothèque / Historique",
+      "downloads": "⬇  Téléchargements"
+    }
+  },
+  "closeConfirm": {
+    "title_one": "Téléchargement en cours",
+    "title_other": "Téléchargements en cours",
+    "body_one": "<count>{{count}} téléchargement actif</count> sera annulé et les fichiers incomplets seront supprimés.",
+    "body_other": "<count>{{count}} téléchargements actifs</count> seront annulés et les fichiers incomplets seront supprimés.",
+    "keepDownloading": "Continuer le téléchargement",
+    "cancelAndClose": "Annuler et quitter l'app"
+  },
+  "errorBoundary": {
+    "title": "UNE ERREUR EST SURVENUE",
+    "message": "Une erreur inattendue s'est produite dans cette section. Tes données sont en sécurité, tu peux essayer de recharger l'app.",
+    "tryAgain": "Réessayer",
+    "reload": "Recharger l'app"
+  },
+  "setup": {
+    "intro": "Saisis ton <strong>Read Access Token</strong> TMDB <strong>gratuit</strong> pour commencer.<br/>Va sur <settingsLink>themoviedb.org → Paramètres → API</settingsLink> et copie le <em>API Read Access Token</em> (le long jeton JWT, pas la clé API plus courte en dessous).<br/><guideLink>Guide pas à pas pour obtenir ce jeton</guideLink>",
+    "tokenPlaceholder": "Colle ton jeton TMDB Read Access Token (eyJ...)...",
+    "checking": "Vérification…",
+    "letsGo": "C'est parti",
+    "skip": "Passer pour l'instant",
+    "errors": {
+      "invalidToken": {
+        "title": "Jeton invalide",
+        "body": "TMDB a refusé le jeton (401 Non autorisé). Vérifie que tu as copié le long jeton JWT Read Access Token, et non la clé API plus courte."
+      },
+      "forbidden": {
+        "title": "Accès refusé",
+        "body": "TMDB a renvoyé 403 Interdit. Ton compte est peut-être suspendu ou le jeton révoqué."
+      },
+      "timeout": {
+        "title": "Délai dépassé",
+        "body": "TMDB met trop de temps à répondre. Vérifie ta connexion internet et réessaie."
+      },
+      "unreachable": {
+        "title": "TMDB injoignable",
+        "body": "Aucune connexion à api.themoviedb.org. Vérifie ta connexion internet."
+      },
+      "unexpected": {
+        "title": "Une erreur est survenue",
+        "body": "TMDB a renvoyé une erreur inattendue. Réessaie dans un instant.",
+        "bodyWithStatus": "TMDB a renvoyé une erreur inattendue (HTTP {{status}}). Réessaie dans un instant."
+      }
+    }
+  },
+  "titlebar": {
+    "minimize": "Réduire",
+    "restore": "Restaurer",
+    "maximize": "Agrandir",
+    "close": "Fermer"
+  },
+  "update": {
+    "preparing": "Préparation…",
+    "failed": "Échec de la mise à jour",
+    "launching": "Lancement de l'installateur…",
+    "formats": {
+      "deb": "paquet .deb",
+      "pacman": ".pacman (Arch)",
+      "exe": "Installateur Windows",
+      "dmg": "Installateur macOS (Universel)",
+      "fallback": "installateur"
+    },
+    "title": "MISE À JOUR DISPONIBLE",
+    "viewOn": "Voir sur {{source}}",
+    "readyToInstall": "est prête à être installée",
+    "whatsNew": "Nouveautés",
+    "noChangelog": "Aucune note de version disponible.",
+    "downloadsRunning_one": "{{count}} téléchargement en cours : termine-le ou annule-le avant la mise à jour.",
+    "downloadsRunning_other": "{{count}} téléchargements en cours : termine-les ou annule-les avant la mise à jour.",
+    "noFormat": "Impossible de détecter le format d'installation. Utilise la <link>page des versions {{source}}</link> pour télécharger manuellement.",
+    "downloading": "Téléchargement de la mise à jour…",
+    "installing": "Installation…",
+    "downloadManually": "Télécharger manuellement ↗",
+    "done": "Mise à jour téléchargée, l'installateur est lancé",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "install": "Installer la mise à jour"
+  },
+  "app": {
+    "unknownSeries": "Série inconnue",
+    "loading": "Chargement…",
+    "dismiss": "Ignorer",
+    "notify": {
+      "newEpisodeSingle": "{{name}} a un nouvel épisode.",
+      "newEpisodesMulti": "{{names}} ont de nouveaux épisodes.",
+      "newEpisodesMultiMore": "{{names}} et {{more}} autres ont de nouveaux épisodes.",
+      "newEpisodesTitle": "Nouveaux épisodes disponibles",
+      "downloadComplete": "Téléchargement terminé",
+      "downloadFinished": "Ton téléchargement est terminé."
+    },
+    "toast": {
+      "controllerConnected": "Manette connectée",
+      "removedFromWatchlist": "Retiré de la liste à voir",
+      "addedToWatchlist": "Ajouté à la liste à voir"
+    },
+    "apiStatus": {
+      "invalidToken": "Ton jeton TMDB est invalide, absent ou a été révoqué. Les films et séries ne se chargeront pas.",
+      "updateToken": "Mettre à jour le jeton",
+      "unreachable": "TMDB est injoignable, vérifie ta connexion internet. Le contenu peut ne pas se charger.",
+      "retry": "Réessayer"
+    },
+    "updateBanner": {
+      "available": "Lumivo v{{version}} est disponible !",
+      "install": "Installer la mise à jour"
+    },
+    "episodeCheck": {
+      "checking": "Recherche de nouveaux épisodes…",
+      "none": "Aucun nouvel épisode trouvé",
+      "available_one": "Nouvel épisode disponible",
+      "available_other": "Nouveaux épisodes disponibles",
+      "season": "Saison {{number}}",
+      "more": "+{{count}} de plus"
+    },
+    "discord": {
+      "movie": "Film",
+      "series": "Série"
+    }
+  },
+  "utils": {
+    "updates": {
+      "apiError": "Erreur API {{source}} {{status}}",
+      "noStableRelease": "Aucune version stable trouvée sur {{source}}"
+    },
+    "backup": {
+      "invalid": "Données de sauvegarde invalides"
+    },
+    "discord": {
+      "button": "Regarde des médias gratuitement",
+      "idling": "Inactif"
+    },
+    "api": {
+      "tmdbUnreachable": "TMDB injoignable",
+      "noImdbId": "Aucun identifiant IMDb trouvé pour {{kind}} TMDB {{id}}",
+      "noKinopoiskId": "Aucun identifiant Kinopoisk trouvé pour {{kind}} TMDB {{id}}"
+    }
+  },
+  "downloadModal": {
+    "done": "Terminé",
+    "confirm": "Confirmer",
+    "cancel": "Annuler",
+    "searchFailed": "Échec de la recherche",
+    "apiError403": "Erreur API 403 : ta clé API SubDL ou Wyzie est absente ou invalide. Ajoute une clé valide dans les paramètres.",
+    "searching": "Recherche…",
+    "noSubtitlesFound": "Aucun sous-titre trouvé",
+    "subtitleFallbackName": "Sous-titre {{lang}}",
+    "opening": "Ouverture …",
+    "openedIn": "✓ Ouvert dans {{player}}",
+    "couldNotOpenExternal": "Impossible d'ouvrir le lecteur externe",
+    "starting": "Démarrage…",
+    "failedToStart": "Échec du démarrage",
+    "openSettings": "Ouvrir les paramètres",
+    "title": "Télécharger",
+    "waitingForStream": "En attente de l'URL du flux … (lance d'abord la vidéo)",
+    "streamUrlFound": "URL du flux trouvée",
+    "playExternalTitle": "Lire ce flux dans mpv ou VLC",
+    "openExternal": "▶ Ouvrir dans un lecteur externe",
+    "subtitles": "Sous-titres",
+    "disableSubtitleDownload": "Désactiver le téléchargement des sous-titres",
+    "enableSubtitleDownload": "Activer le téléchargement des sous-titres",
+    "noTmdbId": "Pas d'identifiant TMDB : recherche de sous-titres indisponible",
+    "noApiKeySet": "Aucune clé API de sous-titres définie.",
+    "addApiKeyHint": "Ajoute ou génère une clé Wyzie ou SubDL dans les paramètres pour activer la recherche de sous-titres.",
+    "openSettingsSubtitles": "Ouvrir Paramètres → Sous-titres",
+    "searchingFor": "Recherche de sous-titres {{lang}}…",
+    "retry": "Réessayer",
+    "remove": "Retirer",
+    "noSubtitlesFoundFor": "Aucun sous-titre trouvé pour {{lang}}",
+    "addChange": "＋ Ajouter / Changer",
+    "browse": "Parcourir",
+    "clearAll": "Tout effacer",
+    "notSearchedYet": "Pas encore recherché",
+    "search": "Rechercher",
+    "subdlKeyTip": "💡 Ajoute une clé API SubDL gratuite dans les paramètres pour de meilleurs résultats",
+    "browser": {
+      "title": "Parcourir les sous-titres",
+      "titleSelected": "Parcourir les sous-titres · {{count}} sélectionné(s)",
+      "language": "Langue :",
+      "allLanguages": "Toutes les langues",
+      "hearingImpaired": "Malentendants",
+      "aiTranslated": "Traduit par IA",
+      "trusted": "De confiance",
+      "uploaderDownloads": "{{uploader}} · {{downloads}} téléchargements",
+      "clickRows": "Clique sur les lignes pour choisir des sous-titres",
+      "subtitlesSelected_one": "{{count}} sous-titre sélectionné",
+      "subtitlesSelected_other": "{{count}} sous-titres sélectionnés"
+    },
+    "setFolder": {
+      "title": "Définir le dossier de téléchargement",
+      "chooseWhereSaved": "Choisis où enregistrer les vidéos téléchargées :",
+      "noFolderSet": "Aucun dossier de téléchargement défini.",
+      "chooseWhereToSave": "Choisis où enregistrer les vidéos téléchargées :",
+      "browse": "Parcourir …"
+    },
+    "setup": {
+      "title": "Configurer le téléchargeur de vidéos",
+      "step1": "Télécharge la dernière version depuis <link>{{url}}</link> , pour ton système : <code>{{binary}}</code>",
+      "step2": "Extrais la version dans le dossier de ton choix",
+      "step3": "Sélectionne ce dossier ci-dessous : il doit contenir <code>_internal</code> et le binaire",
+      "chooseFolder": "Choisir le dossier …",
+      "checking": "Vérification …",
+      "permissionDenied": "Permission refusée, impossible de lire le dossier choisi.",
+      "folderUnreadable": "Impossible de lire le dossier. Est-il toujours accessible ?",
+      "missingInternal": "Dossier <code>_internal</code> manquant. Extrais l'archive complète, pas seulement le binaire.",
+      "noExecutable": "Aucun binaire exécutable trouvé. Sous Linux, vérifie que le binaire a les droits d'exécution (<code>chmod +x</code>)."
+    },
+    "ready": {
+      "found": "✓ Téléchargeur de vidéos trouvé",
+      "wrongFolder": "Mauvais dossier du binaire ?",
+      "change": "Changer",
+      "startingEllipsis": "Démarrage …",
+      "startDownload": "Lancer le téléchargement",
+      "started": "✓ Téléchargement lancé !",
+      "closeTrack": "Fermer : suivre la progression dans Téléchargements",
+      "saveTo": "Enregistrer dans : <code>{{path}}</code>"
+    }
+  },
+  "downloads": {
+    "status": {
+      "downloading": "Téléchargement",
+      "completed": "Terminé",
+      "error": "Erreur",
+      "interrupted": "Interrompu"
+    },
+    "timeAgo": {
+      "justNow": "à l'instant",
+      "minutes": "il y a {{n}} min",
+      "hours": "il y a {{n}} h",
+      "days": "il y a {{n}} j"
+    },
+    "sort": {
+      "date": "Date",
+      "name": "Nom",
+      "size": "Taille",
+      "type": "Type"
+    },
+    "deleteConfirm": "Supprimer « {{name}} » ?",
+    "deleteConfirmWithFile": "Supprimer « {{name}} » et son fichier ?",
+    "title": "TÉLÉCHARGEMENTS",
+    "subtitleActive": "{{active}} en cours · {{completed}} terminés",
+    "subtitleNone": "Aucun téléchargement en cours · {{completed}} terminés",
+    "filterPlaceholder": "Filtrer les téléchargements…",
+    "noResults": "Aucun résultat",
+    "resultCount_one": "{{count}} résultat",
+    "resultCount_other": "{{count}} résultats",
+    "closeEsc": "Fermer (Échap)",
+    "sortBy": "Trier par",
+    "descending": "Décroissant",
+    "ascending": "Croissant",
+    "hideUntracked": "Masquer les fichiers non suivis",
+    "showUntracked": "Afficher les fichiers non suivis",
+    "untracked": "Non suivis",
+    "untrackedCount": "Non suivis ({{n}})",
+    "searchShortcut": "Rechercher (Ctrl+K)",
+    "active": "En cours",
+    "localFiles": "Fichiers locaux",
+    "folderToScan": "Dossier à analyser…",
+    "browse": "Parcourir",
+    "scanning": "Analyse…",
+    "scan": "⟳ Analyser",
+    "noMatch": "Aucun téléchargement ne correspond à « {{query}} ».",
+    "noLocalFilesYet": "Aucun fichier local pour l'instant. Analyse un dossier ou lance un téléchargement.",
+    "noCompletedFound": "Aucun téléchargement terminé ni fichier local trouvé.",
+    "empty": {
+      "title": "Aucun téléchargement",
+      "description": "Lance un téléchargement depuis la page d'un film ou d'une série, ou analyse un dossier pour trouver des vidéos locales."
+    },
+    "openName": "Ouvrir {{name}}",
+    "fragments": "{{done}}/{{total}} fragments",
+    "remove": "Retirer",
+    "notStarted": "Pas commencé",
+    "goToPage": "Aller à la page",
+    "watched": "Vu",
+    "local": "Local",
+    "subs": {
+      "clickToManage": "Sous-titres : {{langs}} : cliquer pour gérer",
+      "noneClickToDownload": "Aucun sous-titre : cliquer pour télécharger",
+      "withLangs": "Sous-titres : {{langs}}",
+      "none": "Aucun sous-titre"
+    },
+    "fileMissing": "Fichier introuvable",
+    "setWatchProgress": "Définir la progression",
+    "popover": {
+      "hours": "HH",
+      "minutes": "MM",
+      "seconds": "SS"
+    },
+    "reset": "Réinitialiser",
+    "save": "Enregistrer",
+    "markUnwatched": "Marquer comme non vu",
+    "watchedLabel": "Vu",
+    "markWatched": "Marquer comme vu",
+    "markWatchedButton": "✓ Marquer comme vu",
+    "resumeAt": "Reprendre à {{time}}",
+    "watch": "Regarder",
+    "resume": "Reprendre",
+    "showInFolder": "Afficher dans le dossier",
+    "delete": "Supprimer",
+    "openErrorLog": "Ouvrir le journal d'erreurs",
+    "viewLog": "Voir le journal"
+  },
+  "movie": {
+    "localPlayerFailed": "Impossible de lancer le lecteur local",
+    "notFoundOnHiAnime": "Film introuvable sur HiAnime",
+    "genericError": "Erreur",
+    "runtimeMin": "{{runtime}} min",
+    "inappropriateAge": "Inadapté à ton réglage d'âge",
+    "notReleasedYet": "Ce film n'est pas encore sorti",
+    "unreleased": "🔒 Pas encore sorti",
+    "restricted": "🔒 Restreint",
+    "restrictedTitle": "Inadapté à ton réglage de classification d'âge",
+    "restart": "Recommencer",
+    "play": "Lecture",
+    "trailerRestricted": "🔒 Bande-annonce",
+    "trailer": "Bande-annonce",
+    "cast": "Distribution",
+    "saved": "Enregistré",
+    "save": "Enregistrer",
+    "watched": "Vu",
+    "markWatched": "✓ Marquer comme vu",
+    "notStarted": "⊘ Pas commencé",
+    "back": "Retour",
+    "loadingSource": "Chargement de {{source}}…",
+    "sourceLower": "source",
+    "source": "Source",
+    "tryDifferentSourceOrDub": "Essaie une autre source, ou bascule entre VOSTFR et VF.",
+    "couldNotResolveId": "Impossible de trouver l'identifiant {{idLabel}} de ce titre",
+    "idErrorTryDifferent": "{{error}}. Essaie une autre source.",
+    "playingInPopout": "Lecture dans une fenêtre séparée",
+    "popoutReloadHint": "Fermer la fenêtre séparée rechargera le lecteur ici.",
+    "closePopoutReturn": "Fermer la fenêtre séparée et revenir",
+    "changeSource": "Changer de source",
+    "toggleSubDub": "Basculer VOSTFR/VF",
+    "sub": "VOSTFR",
+    "dub": "VF",
+    "blockedAdsTrackers": "Pubs et traqueurs bloqués",
+    "closePopout": "Fermer la fenêtre séparée",
+    "popOutPlayer": "Détacher le lecteur",
+    "downloadingViewInDownloads": "Téléchargement… - voir dans Téléchargements",
+    "alreadyDownloadedViewInDownloads": "Déjà téléchargé - voir dans Téléchargements",
+    "download": "Télécharger",
+    "noProgressTrackingTitle": "Pas de suivi automatique de la progression pour cette source",
+    "noTracking": "⚠ pas de suivi",
+    "markProgress": "Marquer la progression :"
+  },
+  "home": {
+    "rows": {
+      "continue": "Continuer à regarder",
+      "recommended": "Recommandés pour toi",
+      "trendingMovies": "Films du moment",
+      "trendingTV": "Séries du moment",
+      "topRated": "Mieux notés"
+    },
+    "offline": {
+      "title": "Pas de connexion internet",
+      "text": "Les tendances et la recherche nécessitent une connexion internet. Tes téléchargements et ta bibliothèque restent disponibles hors ligne.",
+      "retry": "Réessayer"
+    },
+    "heroType": "Tendance · Film",
+    "watchNow": "Regarder",
+    "moreInfo": "Plus d'infos"
+  },
+  "mediaCard": {
+    "noImage": "Pas d'image",
+    "unreleased": "🔒 Pas encore sorti",
+    "badgeSoon": "BIENTÔT",
+    "badgeAnime": "ANIMÉ",
+    "badgeTV": "TV",
+    "badgeHD": "HD",
+    "markWatched": "✓ Marquer comme vu",
+    "markUnwatched": "↩ Marquer comme non vu"
+  },
+  "trending": {
+    "ageRestricted": "Restreint selon l'âge",
+    "rated": "Classé {{cert}}",
+    "comingSoon": "🔒 Prochainement",
+    "anime": "ANIMÉ",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "goTo": "Aller à {{number}}"
+  },
+  "cast": {
+    "ariaLabel": "Distribution et équipe — {{title}}",
+    "title": "🎭 Distribution et équipe — {{title}}",
+    "creators": "Créateurs",
+    "directors": "Réalisateurs",
+    "writers": "Scénaristes",
+    "cast": "Distribution",
+    "empty": "Aucune information sur la distribution."
+  },
+  "trailer": {
+    "loading": "Chargement de la bande-annonce…",
+    "allFailed": "Toutes les instances Invidious ont échoué. Essaie de définir une instance personnalisée dans les paramètres.",
+    "trying": "Essai de {{label}}…",
+    "officialTrailer": "🎬 {{title}} — Bande-annonce officielle",
+    "openInBrowserTitle": "Ouvrir dans le navigateur",
+    "openInBrowser": "Ouvrir dans le navigateur"
+  },
+  "hianimeLoader": {
+    "lookingUpMovie": "Recherche du film sur HiAnime…",
+    "lookingUpEpisode": "Recherche de l'épisode sur HiAnime…",
+    "steps": {
+      "search": "Recherche du titre",
+      "episodes": "Chargement de la liste d'épisodes",
+      "stream": "Récupération du flux",
+      "player": "Démarrage du lecteur"
+    }
+  },
+  "search": {
+    "placeholder": "Rechercher des films et séries...",
+    "offline": "Pas de connexion, la recherche est indisponible hors ligne.",
+    "noResults": "Aucun résultat pour « {{query}} »",
+    "series": "Séries",
+    "movie": "Film",
+    "recent": "Recherches récentes",
+    "clearAll": "Tout effacer",
+    "remove": "Retirer",
+    "hint": "Rechercher des films et séries  ·  <kbd>ÉCHAP</kbd> pour fermer"
+  },
+  "shortcuts": {
+    "title": "RACCOURCIS CLAVIER",
+    "openSearch": "Ouvrir la recherche",
+    "searchOnPage": "Rechercher dans une page",
+    "closeSearch": "Fermer la recherche / la fenêtre",
+    "navigateBack": "Retour en arrière",
+    "reloadApp": "Recharger l'app",
+    "showOverview": "Afficher cet aperçu des raccourcis",
+    "controller": "Manette",
+    "navigateMenus": "Naviguer dans les menus",
+    "selectConfirm": "Sélectionner / Confirmer",
+    "backClose": "Retour / Fermer",
+    "inPlayer": "Dans le lecteur : lecture-pause, avance rapide, volume, saut de ±15 s",
+    "needHelp": "Besoin d'aide ou un bug à signaler ?",
+    "openIssue": "Ouvre un ticket ou consulte le README sur GitHub",
+    "pressToClose": "Appuie sur <kbd>?</kbd> ou <kbd>Échap</kbd> pour fermer"
+  },
+  "subtitleModal": {
+    "searchFailed": "Échec de la recherche",
+    "noneSaved": "Aucun sous-titre n'a pu être enregistré.",
+    "confirmDelete": "Supprimer le sous-titre « {{lang}} » ?",
+    "confirmDeleteWithRelease": "Supprimer le sous-titre « {{lang}} » ({{release}}) ?",
+    "title": "Sous-titres : {{name}}",
+    "downloaded": "Sous-titres téléchargés",
+    "deleteFile": "Supprimer ce fichier de sous-titres",
+    "downloadMore": "Télécharger d'autres :",
+    "allLanguages": "Toutes les langues",
+    "refresh": "⟳ Actualiser",
+    "selected": "{{n}} sélectionné(s)",
+    "noApiKey": "<red>Aucune clé API de sous-titres définie.</red> Ajoute ou génère une clé Wyzie ou SubDL dans les paramètres pour rechercher et télécharger des sous-titres.",
+    "openSettings": "Ouvrir Paramètres → Sous-titres",
+    "searching": "Recherche…",
+    "noneFound": "Aucun sous-titre trouvé pour cette langue",
+    "alreadyDownloaded": "déjà téléchargé",
+    "hearingImpaired": "SM",
+    "aiTranslated": "IA",
+    "langSubtitle": "Sous-titre {{lang}}",
+    "uploaderDownloads": "{{uploader}} · {{downloads}} téléchargements",
+    "savedOk": "✓ Sous-titres téléchargés !",
+    "downloading": "Téléchargement…",
+    "downloadCount": "↓ Télécharger ({{n}})",
+    "selectAbove": "Sélectionne des sous-titres ci-dessus",
+    "noFilePath": "Aucun chemin de fichier : un téléchargement terminé est nécessaire",
+    "close": "Fermer"
+  },
+  "wyzieKey": {
+    "invalidKey": "Clé invalide, réessaie.",
+    "extractFailed": "Impossible d'extraire la clé API. Copie-la manuellement.",
+    "title": "Wyzie Subs nécessite une clé API",
+    "subtitle": "Gratuite, sans compte",
+    "intro": "Wyzie Subs nécessite désormais une clé API gratuite. Obtiens-en une instantanément en résolvant un court captcha, sans inscription.",
+    "getKey": "Obtenir une clé gratuite : ouvre la page",
+    "haveKey": "J'ai déjà une clé : la saisir manuellement",
+    "skipNoSubs": "Passer : utiliser sans sous-titres",
+    "paste": "Colle ta clé API Wyzie ci-dessous. Elle ressemble à <code>wyzie-xxxxxxxxxxxxxxxx</code>",
+    "back": "Retour",
+    "confirm": "Confirmer et valider",
+    "captcha": "Termine le captcha dans la fenêtre qui s'ouvre",
+    "pleaseWait": "Patiente : la clé sera enregistrée automatiquement…",
+    "validating": "Validation de la clé…",
+    "saved": "Clé API enregistrée ! Chargement des sous-titres…",
+    "timeout": "Aucune clé reçue en 10 secondes.<br />Le captcha n'a peut-être pas été terminé, ou la redirection a échoué.",
+    "tryAgain": "Réessayer",
+    "enterManually": "Saisir la clé manuellement",
+    "skip": "Passer"
+  },
+  "tv": {
+    "seasonCount_one": "{{count}} saison",
+    "seasonCount_other": "{{count}} saisons",
+    "episodeCount_one": "{{count}} épisode",
+    "episodeCount_other": "{{count}} épisodes",
+    "ageRestrictedSetting": "Inadapté à ton réglage d'âge",
+    "ageRestrictedRatingSetting": "Inadapté à ton réglage de classification d'âge",
+    "trailer": "Bande-annonce",
+    "cast": "Distribution",
+    "saved": "Enregistré",
+    "back": "Retour",
+    "contextMenu": {
+      "markNotStarted": "Marquer comme non commencé",
+      "markWatched": "Marquer comme vu",
+      "markUnwatched": "Marquer comme non vu",
+      "markSeasonWatched": "Marquer la saison comme vue",
+      "markSeasonUnwatched": "Marquer la saison comme non vue"
+    },
+    "errors": {
+      "localPlayerFailed": "Impossible de lancer le lecteur local",
+      "episodeNotFound": "Épisode introuvable sur HiAnime",
+      "generic": "Erreur",
+      "trySourceOrDub": "Essaie une autre source, ou bascule entre VOSTFR et VF.",
+      "resolveIdFailed": "Impossible de trouver l'identifiant {{idLabel}} de ce titre",
+      "errorTrySource": "{{error}}. Essaie une autre source."
+    },
+    "popout": {
+      "playing": "Lecture dans une fenêtre séparée",
+      "closingReloads": "Fermer la fenêtre séparée rechargera le lecteur ici.",
+      "closeReturn": "Fermer la fenêtre séparée et revenir"
+    },
+    "autoplay": {
+      "upNext": "À suivre",
+      "seasonEpisode": "Saison {{season}} · Épisode {{episode}}",
+      "startingIn": "Démarrage dans <num>{{seconds}}</num> s...",
+      "playNow": "Lire maintenant",
+      "cancel": "Annuler"
+    },
+    "player": {
+      "seasonEpisodeShort": "Saison {{season}} · É{{episode}}",
+      "watched": "Vu",
+      "markWatched": "Marquer comme vu",
+      "loadingSource": "Chargement de {{source}}…",
+      "sourceFallback": "source",
+      "source": "Source",
+      "changeSource": "Changer de source",
+      "toggleSubDub": "Basculer VOSTFR/VF",
+      "sub": "VOSTFR",
+      "dub": "VF",
+      "blockedAdsTrackers": "Pubs et traqueurs bloqués",
+      "closePopout": "Fermer la fenêtre séparée",
+      "popOutPlayer": "Détacher le lecteur",
+      "download": "Télécharger",
+      "downloadingViewInDownloads": "Téléchargement… - voir dans Téléchargements",
+      "alreadyDownloadedViewInDownloads": "Déjà téléchargé - voir dans Téléchargements",
+      "noTrackingTitle": "Pas de suivi automatique de la progression pour cette source",
+      "noTracking": "pas de suivi",
+      "skip": "PASSER",
+      "intro": "L'INTRO",
+      "outro": "LE GÉNÉRIQUE",
+      "introMarker": "Intro",
+      "outroMarker": "Générique",
+      "percentWatched": "{{percent}} % vu",
+      "markProgress": "Marquer la progression :"
+    },
+    "episodes": {
+      "title": "Épisodes",
+      "more": "Plus",
+      "releasingToday": "Sort aujourd'hui",
+      "daysLeft_one": "{{count}} jour restant",
+      "daysLeft_other": "{{count}} jours restants",
+      "seasonRightClick": "Clic droit pour marquer la saison comme vue / non vue",
+      "specials": "Épisodes spéciaux",
+      "season": "Saison {{number}}",
+      "specialsWarning": "La prise en charge des épisodes spéciaux varie selon la source. Si ce n'est pas le bon épisode qui se lance, essaie une autre source. Impossible de garantir que le bon épisode soit disponible.",
+      "inappropriateAge": "Inadapté à ton âge",
+      "unreleased": "Pas encore sorti",
+      "playing": "En lecture",
+      "downloadingClickView": "Téléchargement… - clique pour voir dans Téléchargements",
+      "downloadedClickView": "Téléchargé - clique pour voir dans Téléchargements"
+    }
+  }
+}
