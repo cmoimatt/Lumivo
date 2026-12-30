@@ -58,6 +58,7 @@ const subtitlesIpc = require("./src/ipc/subtitles");
 const hianimeIpc = require("./src/ipc/hianime");
 const playerIpc = require("./src/ipc/player");
 const discordRpc = require("./src/ipc/discordRpc");
+const youtubeSession = require("./src/ipc/youtubeSession");
 
 // -- Ad/tracker block list -----------------------------------------------------
 const BLOCKED_HOSTS = [
@@ -561,6 +562,11 @@ function createWindow() {
     );
   });
 
+  // « Mon YouTube » : session, préchargement et durcissement du webview dédié
+  mainWindow.webContents.on("will-attach-webview", (_e, webPreferences, params) => {
+    youtubeSession.onWillAttach(webPreferences, params);
+  });
+
   // Block popups from webviews, intercept fullscreen, lazy-init sessions
   mainWindow.webContents.on("did-attach-webview", (_, wc) => {
     if (!sessionsConfigured) {
@@ -581,6 +587,7 @@ function createWindow() {
     } catch {}
 
     installPopupHandler(wc);
+    youtubeSession.onDidAttach(wc); // remplace le gestionnaire de popups pour YouTube uniquement
     wc.on("enter-html-full-screen", () =>
       mainWindow.webContents.send("webview-enter-fullscreen"),
     );

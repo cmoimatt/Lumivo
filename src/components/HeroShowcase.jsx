@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { imgUrl, tmdbFetch } from "../utils/api";
 import { GENRES } from "../utils/genres";
+import { getUiTweaks } from "../utils/uiTweaks";
 
-const ROTATE_MS = 9000;
 
 function typeOf(item) {
   return item.media_type === "tv" || (!item.title && item.name) ? "tv" : "movie";
@@ -12,7 +12,15 @@ function typeOf(item) {
  * Grand bandeau d'accueil : fond plein cadre, logo (ou titre), infos, casting
  * et pagination. Passe tout seul d'un titre à l'autre.
  */
-export default function HeroShowcase({ items, apiKey, onSelect, detailsLabel }) {
+export default function HeroShowcase({ items: allItems, apiKey, onSelect, detailsLabel }) {
+  const [tweaks, setTweaks] = useState(getUiTweaks);
+  useEffect(() => {
+    const h = () => setTweaks(getUiTweaks());
+    window.addEventListener("aurales:ui-tweaks-changed", h);
+    return () => window.removeEventListener("aurales:ui-tweaks-changed", h);
+  }, []);
+  const items = useMemo(() => allItems.slice(0, tweaks.heroCount), [allItems, tweaks.heroCount]);
+  const ROTATE_MS = tweaks.heroInterval * 1000;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [extra, setExtra] = useState({}); // clé "type_id" → { logo, cast }
@@ -47,16 +55,16 @@ export default function HeroShowcase({ items, apiKey, onSelect, detailsLabel }) 
   );
 
   useEffect(() => {
-    if (paused || count < 2) return;
+    if (paused || count < 2 || !tweaks.heroAuto) return;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => {
       if (!document.hidden) next();
     }, ROTATE_MS);
     return () => clearInterval(id);
-  }, [paused, count, next, active]);
+  }, [paused, count, next, active, tweaks.heroAuto, ROTATE_MS]);
 
-  if (!count) return null;
-  const item = items[active];
+  if (!count || !tweaks.heroEnabled) return null;
+  const item = items[active] || items[0];
   const type = typeOf(item);
   const info = extra[`${type}_${item.id}`] || {};
   const title = item.title || item.name || "";

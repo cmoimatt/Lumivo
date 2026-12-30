@@ -1,6 +1,6 @@
 {
   "name": "lumivo-desktop",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "description": "Lumivo — ton cinéma, allumé : films, séries, animés et YouTube dans une seule app, avec Discord Rich Presence",
   "author": {
     "name": "cmoimatt"
@@ -66,6 +66,7 @@
       "aurales.config.json",
       "index.js",
       "preload.js",
+      "youtube-preload.js",
       "package.json",
       "!**/*.map",
       "!**/*.md",

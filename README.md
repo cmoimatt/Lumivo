@@ -9,10 +9,11 @@ sous-titres personnalisables et présence Discord.
 ## Ce qu'elle fait
 - **Découvrir** : catalogues films et séries (TMDB), tri par popularité, date ou note, filtres par genre.
 - **Regarder** : lecteur intégré, reprise là où tu t'es arrêté, sous-titres, épisodes suivants.
-- **YouTube** : recherche via l'API YouTube et lecture sans quitter l'app, avec mini-lecteur flottant.
+- **Mon YouTube** : le vrai YouTube dans l'app, connecté à ton compte Google (accueil, abonnements, historique), avec un bloqueur de pubs intégré et des masquages au choix (Shorts, commentaires, suggestions).
+- **Recherche YouTube** : recherche via l'API YouTube et lecture avec mini-lecteur flottant.
 - **Bibliothèque** : favoris, historique, progression, téléchargements.
 - **Discord Rich Presence** : titre, affiche, épisode et progression, appliqués immédiatement.
-- **Personnalisation** : thème, couleur d'accent, apparence des sous-titres, page de démarrage.
+- **Personnalisation** : thème, couleur d'accent, arrondis, flou, lueur, police, barre latérale épinglée ou repliée, bandeau d'accueil, apparence des sous-titres, page de démarrage.
 - **Mises à jour automatiques** via les Releases GitHub (voir `PUBLIER-UNE-MISE-A-JOUR.md`).
 
 ## Démarrer

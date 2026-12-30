@@ -14,6 +14,15 @@ export const YT_DEFAULTS = {
   autoNext: false,
   speed: 1,
   loop: false,
+  // « Mon YouTube » : le site YouTube lui-même, connecté à ton compte
+  web: {
+    adblock: true, // pubs retirées + passage automatique
+    hidePromos: true, // bandeaux Premium et popups
+    hideShorts: false,
+    hideComments: false,
+    hideSidebar: false, // suggestions à droite de la vidéo
+    bgPlay: false, // continuer la lecture quand on quitte la page
+  },
   captions: {
     enabled: false,
     lang: "fr",
@@ -35,6 +44,7 @@ export function getYtSettings() {
   return {
     ...YT_DEFAULTS,
     ...saved,
+    web: { ...YT_DEFAULTS.web, ...(saved.web || {}) },
     captions: { ...YT_DEFAULTS.captions, ...(saved.captions || {}) },
   };
 }
@@ -44,6 +54,7 @@ export function saveYtSettings(patch) {
   const next = {
     ...cur,
     ...patch,
+    web: { ...cur.web, ...(patch.web || {}) },
     captions: { ...cur.captions, ...(patch.captions || {}) },
   };
   storage.set("ytSettings", next);
@@ -277,7 +288,16 @@ export function setupJs(s = getYtSettings()) {
 }
 
 // ── État partagé : vidéo en cours + file d'attente ───────────────────────────
-let _state = { video: null, queue: [] };
+const WEB_NAV_DEFAULT = { url: "", title: "", canBack: false, canForward: false, loading: false, error: null };
+let _state = {
+  video: null,
+  queue: [],
+  tab: storage.get("ytTab") === "search" ? "search" : "web",
+  webNow: null, // vidéo en cours dans « Mon YouTube » (pour Discord)
+  webWanted: false, // la page YouTube est ouverte sur l'onglet « Mon YouTube »
+  webEverWanted: false,
+  nav: WEB_NAV_DEFAULT,
+};
 const _listeners = new Set();
 const emit = () => _listeners.forEach((l) => l());
 
@@ -290,13 +310,37 @@ export const ytStore = {
   /** Lance une vidéo ; `queue` = liste dans laquelle « suivant » avancera. */
   play(video, queue) {
     _state = {
+      ..._state,
       video: { ...video, openedAt: Date.now(), nonce: (_state.video?.nonce || 0) + 1 },
       queue: queue || _state.queue,
     };
     emit();
   },
   close() {
-    _state = { video: null, queue: _state.queue };
+    _state = { ..._state, video: null };
+    emit();
+  },
+  setTab(tab) {
+    if (tab === _state.tab) return;
+    storage.set("ytTab", tab);
+    _state = { ..._state, tab };
+    emit();
+  },
+  setWebWanted(wanted) {
+    if (wanted === _state.webWanted) return;
+    _state = { ..._state, webWanted: wanted, webEverWanted: _state.webEverWanted || wanted };
+    emit();
+  },
+  setWebNow(now) {
+    const cur = _state.webNow;
+    if (cur === now || (cur && now && cur.id === now.id && cur.title === now.title)) return;
+    _state = { ..._state, webNow: now };
+    emit();
+  },
+  setNav(patch) {
+    const nav = { ..._state.nav, ...patch };
+    if (Object.keys(nav).every((k) => nav[k] === _state.nav[k])) return;
+    _state = { ..._state, nav };
     emit();
   },
   next() {
@@ -315,3 +359,48 @@ export const ytStore = {
 export function useYouTubeState() {
   return useSyncExternalStore(ytStore.subscribe, ytStore.get);
 }
+
+// ── Commandes du webview « Mon YouTube » (précédent, suivant, recharger…) ────
+export const ytWeb = {
+  el: null,
+  _call(fn) {
+    try {
+      return fn(this.el);
+    } catch {
+      /* webview pas encore prêt */
+    }
+  },
+  back() { this._call((w) => w.canGoBack() && w.goBack()); },
+  forward() { this._call((w) => w.canGoForward() && w.goForward()); },
+  reload() { this._call((w) => w.reload()); },
+  home() { this._call((w) => w.loadURL("https://www.youtube.com/")); },
+  login() {
+    this._call((w) =>
+      w.loadURL("https://accounts.google.com/ServiceLogin?service=youtube&continue=https%3A%2F%2Fwww.youtube.com%2F"),
+    );
+  },
+  logout() {
+    this._call((w) => w.loadURL("https://accounts.google.com/Logout?continue=https%3A%2F%2Fwww.youtube.com%2F"));
+  },
+  openExternal() {
+    const url = ytStore.get().nav.url || "https://www.youtube.com/";
+    window.electron?.openExternal(url);
+  },
+  pause() {
+    this._call((w) => w.executeJavaScript("(function(){var v=document.querySelector('video');if(v)v.pause();})()"));
+  },
+  /** Envoie les réglages d'affichage / anti-pub au script injecté dans la page. */
+  pushConfig() {
+    const web = getYtSettings().web;
+    const cfg = {
+      adblock: web.adblock,
+      hidePromos: web.hidePromos,
+      hideShorts: web.hideShorts,
+      hideComments: web.hideComments,
+      hideSidebar: web.hideSidebar,
+    };
+    this._call((w) =>
+      w.executeJavaScript(`window.__lumivoYT && window.__lumivoYT.configure(${JSON.stringify(cfg)})`),
+    );
+  },
+};

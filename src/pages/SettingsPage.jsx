@@ -1890,6 +1890,7 @@ function StartPageSection() {
             { value: "home", label: t("settings.startPage.home") },
             { value: "history", label: t("settings.startPage.history") },
             { value: "downloads", label: t("settings.startPage.downloads") },
+            { value: "youtube", label: "▶  YouTube" },
           ]}
         />
         <button className="btn btn-primary" onClick={handleSave}>

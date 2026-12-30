@@ -37,7 +37,8 @@ import CloseConfirmModal from "./components/CloseConfirmModal";
 import UpdateModal from "./components/UpdateModal";
 import { useGamepadNav } from "./utils/useGamepadNav";
 import YouTubeDock from "./components/YouTubeDock";
-import { useYouTubeState } from "./utils/youtube";
+import YouTubeWeb from "./components/YouTubeWeb";
+import { useYouTubeState, ytStore, getYtSettings } from "./utils/youtube";
 
 // Lazy-loaded pages: each chunk is only downloaded when the user first visits
 const HomePage = lazy(() => import("./pages/HomePage"));
@@ -114,7 +115,10 @@ export default function App() {
     readDiscordRpcSettings,
   );
   // Vidéo YouTube ouverte dans le lecteur intégré (indépendant du lecteur films/séries)
-  const { video: ytVideo } = useYouTubeState();
+  const { video: ytVideoSearch, webNow: ytWebNow, tab: ytTab } = useYouTubeState();
+  // Ce que Discord doit afficher : la vidéo de « Mon YouTube » si on est dessus, sinon celle de la recherche
+  const ytWebActive = ytWebNow && (page === "youtube" || getYtSettings().web.bgPlay) ? ytWebNow : null;
+  const ytVideo = ytTab === "web" && ytWebActive ? ytWebActive : ytVideoSearch || ytWebActive;
   const [watchingEpisode, setWatchingEpisode] = useState(null);
   const [playbackProgress, setPlaybackProgress] = useState(null);
   const watchStartRef = useRef(null);
@@ -1215,7 +1219,8 @@ export default function App() {
           </Suspense>
         </div>
 
-        <YouTubeDock page={page} onExpand={() => navigate("youtube")} />
+        <YouTubeWeb page={page} />
+        <YouTubeDock page={page === "youtube" && ytTab !== "search" ? "autre" : page} onExpand={() => { ytStore.setTab("search"); navigate("youtube"); }} />
 
         {showSearch && (
           <SearchModal

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { storage } from "../utils/storage";
 import {
+  ytWeb,
   getYtApiKey,
   setYtApiKey,
   testApiKey,
@@ -85,8 +86,38 @@ export default function YouTubeSettings() {
   const c = s.captions;
   const fontFamily = { sans: "'DM Sans', Arial, sans-serif", serif: "Georgia, serif", mono: "Consolas, monospace" }[c.font];
 
+  const web = s.web;
+  const setWeb = (patch) => update({ web: patch });
+
   return (
     <div className="yt-set">
+      <h3 className="yt-set__title">Mon YouTube (ton compte)</h3>
+      <div className="yt-set__panel">
+        <Row
+          title="Bloqueur de pubs"
+          desc="Retire les pubs vidéo, celles du fil d'accueil et des suggestions, et passe automatiquement celles qui passeraient quand même. YouTube change régulièrement son fonctionnement : si une pub apparaît, redémarre la page ou signale-le."
+        >
+          <Switch label="Bloqueur de pubs" checked={web.adblock} onChange={(v) => setWeb({ adblock: v })} />
+        </Row>
+        <Row title="Masquer les bandeaux et popups Premium" desc="Supprime les invitations à essayer YouTube Premium.">
+          <Switch label="Masquer les promos" checked={web.hidePromos} onChange={(v) => setWeb({ hidePromos: v })} />
+        </Row>
+        <Row title="Masquer les Shorts"><Switch label="Masquer les Shorts" checked={web.hideShorts} onChange={(v) => setWeb({ hideShorts: v })} /></Row>
+        <Row title="Masquer les commentaires"><Switch label="Masquer les commentaires" checked={web.hideComments} onChange={(v) => setWeb({ hideComments: v })} /></Row>
+        <Row title="Masquer les suggestions à côté de la vidéo"><Switch label="Masquer les suggestions" checked={web.hideSidebar} onChange={(v) => setWeb({ hideSidebar: v })} /></Row>
+        <Row title="Continuer la lecture en arrière-plan" desc="Quand tu quittes la page YouTube, la vidéo continue (son) au lieu de se mettre en pause.">
+          <Switch label="Lecture en arrière-plan" checked={web.bgPlay} onChange={(v) => setWeb({ bgPlay: v })} />
+        </Row>
+        <Row title="Compte Google" desc="La connexion se fait sur la page « Mon YouTube » et reste enregistrée dans Lumivo.">
+          <div className="yt-set__keybox">
+            <button type="button" onClick={() => ytWeb.logout()}>Se déconnecter</button>
+          </div>
+        </Row>
+        <p className="yt-set__note">
+          Si Google refuse la connexion (« navigateur non sécurisé »), l'onglet Recherche reste disponible avec une clé API.
+        </p>
+      </div>
+
       <h3 className="yt-set__title">Recherche (API YouTube)</h3>
       <div className="yt-set__panel">
         <Row

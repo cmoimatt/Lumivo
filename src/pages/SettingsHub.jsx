@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { storage, STORAGE_KEYS } from "../utils/storage";
 import { LOGO_URL } from "../utils/assets";
 import YouTubeSettings from "../components/YouTubeSettings";
+import AppearanceSettings from "../components/AppearanceSettings";
 import { APP_NAME } from "../utils/brand";
 
 // La page d'origine (toutes les sections) reste le moteur des sous-pages :
@@ -27,6 +28,12 @@ const ICONS = {
   discordRpc: (
     <Ico>
       <path d="M6 11h4M8 9v4M15 12h.01M18 10h.01M17.32 5H6.68a4 4 0 0 0-3.978 3.59C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258A4 4 0 0 0 17.32 5z" />
+    </Ico>
+  ),
+  appearance: (
+    <Ico>
+      <path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.3-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8.1-9-8.1z" />
+      <path d="M7.5 11.5h.01M10 7.5h.01M14.5 7.5h.01" />
     </Ico>
   ),
   youtube: (
@@ -122,6 +129,12 @@ const HUB = [
     label: "Préférences",
     cards: [
       { id: "interface", group: "interface", view: ["interface"] },
+      {
+        id: "appearance",
+        title: "Apparence avancée",
+        desc: "Arrondis, flou, lueur, police, barre latérale et bandeau d'accueil.",
+        custom: "appearance",
+      },
       { id: "playback", group: "playback", view: ["playback", "subtitles"] },
       { id: "content", group: "content", view: ["content"] },
       { id: "library", group: "library", view: ["library"] },
@@ -260,6 +273,8 @@ export default function SettingsHub({ apiKey, onChangeApiKey, initialSection }) 
 
         {card.custom === "youtube" ? (
           <YouTubeSettings />
+        ) : card.custom === "appearance" ? (
+          <AppearanceSettings />
         ) : card.custom ? (
           <div className="settings-sub__panel">
             <div className="settings-sub__row">

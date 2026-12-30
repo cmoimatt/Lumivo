@@ -2,15 +2,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { APP_NAME } from "../utils/brand";
 import {
   getYtApiKey,
+  getYtSettings,
+  saveYtSettings,
   parseVideoId,
   searchVideos,
   ytStore,
+  ytWeb,
   useYouTubeState,
 } from "../utils/youtube";
 
 const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
-export default function YouTubePage({ onSettings }) {
+function YouTubeSearch({ onSettings }) {
   const { video } = useYouTubeState();
   const [query, setQuery] = useState("");
   const [submitted, setSubmitted] = useState("");
@@ -118,6 +121,7 @@ export default function YouTubePage({ onSettings }) {
 
   return (
     <section className="yt-page">
+      <YtTabs />
       <header className="yt-head">
         <div>
           <h1>YouTube</h1>
@@ -173,4 +177,90 @@ export default function YouTubePage({ onSettings }) {
       )}
     </section>
   );
+}
+
+
+// ── Onglets, barre d'outils et page « Mon YouTube » ──────────────────────────
+function YtTabs() {
+  const { tab } = useYouTubeState();
+  return (
+    <div className="yt-tabs" role="tablist" aria-label="Mode YouTube">
+      <button role="tab" aria-selected={tab === "web"} className={tab === "web" ? "is-active" : ""} onClick={() => ytStore.setTab("web")}>
+        Mon YouTube
+      </button>
+      <button role="tab" aria-selected={tab === "search"} className={tab === "search" ? "is-active" : ""} onClick={() => ytStore.setTab("search")}>
+        Recherche
+      </button>
+    </div>
+  );
+}
+
+const TbIcon = ({ d }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
+
+function YouTubeHome({ onSettings }) {
+  const { nav } = useYouTubeState();
+  const [adblock, setAdblock] = useState(() => getYtSettings().web.adblock);
+
+  useEffect(() => {
+    const sync = () => setAdblock(getYtSettings().web.adblock);
+    window.addEventListener("aurales:youtube-settings-changed", sync);
+    return () => window.removeEventListener("aurales:youtube-settings-changed", sync);
+  }, []);
+
+  const toggleAdblock = () => {
+    saveYtSettings({ web: { adblock: !adblock } });
+    // Le script de la page relit sa config ; un rechargement applique aussi le filtrage des données.
+    setTimeout(() => ytWeb.reload(), 150);
+  };
+
+  return (
+    <section className="yt-page yt-page--web">
+      <div className="yt-bar">
+        <YtTabs />
+        <div className="yt-bar__tools">
+          <button className="yt-tb" onClick={() => ytWeb.back()} disabled={!nav.canBack} title="Page précédente" aria-label="Page précédente">
+            <TbIcon d="M15 5.5 8.5 12l6.5 6.5" />
+          </button>
+          <button className="yt-tb" onClick={() => ytWeb.forward()} disabled={!nav.canForward} title="Page suivante" aria-label="Page suivante">
+            <TbIcon d="m9 5.5 6.5 6.5L9 18.5" />
+          </button>
+          <button className={`yt-tb${nav.loading ? " is-spin" : ""}`} onClick={() => ytWeb.reload()} title="Recharger" aria-label="Recharger">
+            <TbIcon d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4" />
+          </button>
+          <button className="yt-tb" onClick={() => ytWeb.home()} title="Accueil YouTube" aria-label="Accueil YouTube">
+            <TbIcon d="M4 11 12 4l8 7M6 10v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9" />
+          </button>
+        </div>
+        <div className="yt-bar__right">
+          <button className={`yt-chip${adblock ? " is-on" : ""}`} onClick={toggleAdblock} role="switch" aria-checked={adblock} title="Bloqueur de pubs YouTube">
+            <span className="yt-chip__dot" aria-hidden="true" />
+            Bloqueur de pubs {adblock ? "actif" : "désactivé"}
+          </button>
+          <button className="yt-link" onClick={() => ytWeb.login()}>Se connecter</button>
+          <button className="yt-link" onClick={() => ytWeb.logout()}>Se déconnecter</button>
+          <button className="yt-link" onClick={() => ytWeb.openExternal()}>Ouvrir dans le navigateur</button>
+          <button className="yt-tb" onClick={onSettings} title="Réglages YouTube" aria-label="Réglages YouTube">
+            <TbIcon d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM19 12l2-1.2-2-3.4-2.3.7a7 7 0 0 0-1.7-1L14.5 4h-4L10 7.1a7 7 0 0 0-1.7 1l-2.3-.7-2 3.4L5 12l-2 1.2 2 3.4 2.3-.7a7 7 0 0 0 1.7 1l.5 3.1h4l.5-3.1a7 7 0 0 0 1.7-1l2.3.7 2-3.4z" />
+          </button>
+        </div>
+      </div>
+      <div id="yt-web-slot" className="yt-web-slot" />
+    </section>
+  );
+}
+
+export default function YouTubePage({ onSettings }) {
+  const { tab } = useYouTubeState();
+  // Le webview « Mon YouTube » (monté une fois pour toutes dans l'app) n'est affiché que sur cet onglet.
+  useEffect(() => {
+    ytStore.setWebWanted(tab === "web");
+    const ping = () => window.dispatchEvent(new Event("aurales:yt-slot"));
+    ping();
+    return () => ytStore.setWebWanted(false);
+  }, [tab]);
+  return tab === "search" ? <YouTubeSearch onSettings={onSettings} /> : <YouTubeHome onSettings={onSettings} />;
 }

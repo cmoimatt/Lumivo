@@ -152,6 +152,12 @@ export default function AuralesSidebar({
   }, [pinned]);
 
   useEffect(() => {
+    const h = (e) => setPinned(!!e.detail);
+    window.addEventListener("aurales:sidebar-pinned", h);
+    return () => window.removeEventListener("aurales:sidebar-pinned", h);
+  }, []);
+
+  useEffect(() => {
     const sync = () => setRpcOn(readRpc());
     window.addEventListener("aurales:discord-rpc-settings-changed", sync);
     return () =>
